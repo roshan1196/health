@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Sync - Advanced Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container my-5">
+        <h1 class="text-center text-white mb-4"><i class="bi bi-heart-pulse"></i> Health Sync Dashboard</h1>
+        
+        <!-- User Greeting -->
+        <div class="card p-3 mb-4">
+            <div class="row">
+                <div class="col-md-6">
+                    <label for="userName" class="form-label">Your Name:</label>
+                    <input type="text" id="userName" class="form-control" placeholder="Enter your name">
+                </div>
+            </div>
+        </div>
+
+        <!-- Inputs Section -->
+        <div class="card p-4 mb-4">
+            <h3></i> Daily Inputs</h3>
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Diet</h5>
+                    <div class="mb-3">
+                        <label for="calories" class="form-label">Total Calories (kcal)</label>
+                        <input type="number" id="calories" class="form-control" placeholder="e.g., 2000" min="0">
+                    </div>
+                    <div class="row">
+                        <div class="col-4">
+                            <label for="carbs" class="form-label">Carbs (g)</label>
+                            <input type="number" id="carbs" class="form-control" placeholder="e.g., 250" min="0">
+                        </div>
+                        <div class="col-4">
+                            <label for="protein" class="form-label">Protein (g)</label>
+                            <input type="number" id="protein" class="form-control" placeholder="e.g., 100" min="0">
+                        </div>
+                        <div class="col-4">
+                            <label for="fat" class="form-label">Fat (g)</label>
+                            <input type="number" id="fat" class="form-control" placeholder="e.g., 70" min="0">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <h5>Exercise</h5>
+                    <div class="mb-3">
+                        <label for="exerciseType" class="form-label">Type</label>
+                        <select id="exerciseType" class="form-select">
+                            <option value="">Select</option>
+                            <option value="cardio">Cardio (e.g., Running)</option>
+                            <option value="strength">Strength (e.g., Weights)</option>
+                            <option value="flexibility">Flexibility (e.g., Yoga)</option>
+                        </select>
+                    </div>
+                    <div class="row">
+                        <div class="col-6">
+                            <label for="duration" class="form-label">Duration (mins)</label>
+                            <input type="number" id="duration" class="form-control" placeholder="e.g., 30" min="0">
+                        </div>
+                        <div class="col-6">
+                            <label for="intensity" class="form-label">Intensity</label>
+                            <select id="intensity" class="form-select">
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="frequency" class="form-label">Days/Week</label>
+                        <input type="number" id="frequency" class="form-control" placeholder="e.g., 3" min="0" max="7">
+                    </div>
+                </div>
+            </div>
+            <button class="btn btn-primary mt-3" onclick="analyzeHealth()"><i class="bi bi-check-circle"></i> Analyze Health</button>
+            <button class="btn btn-secondary mt-3 ms-2" onclick="resetData()"><i class="bi bi-arrow-clockwise"></i> Reset</button>
+        </div>
+
+        <!-- Results Section -->
+        <div id="results" class="d-none">
+            <div class="card p-4 mb-4">
+                <h3><i class="bi bi-graph-up"></i> Health Summary</h3>
+                <div id="summary"></div>
+                <div id="alerts"></div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card p-3">
+                        <h5>Diet Macronutrient Breakdown</h5>
+                        <div class="chart-container"><canvas id="dietChart"></canvas></div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card p-3">
+                        <h5>Exercise Type Distribution</h5>
+                        <div class="chart-container"><canvas id="exerciseChart"></canvas></div>
+                    </div>
+                </div>
+            </div>
+            <div class="card p-3 mt-4">
+                <h5>Weekly Health Progress</h5>
+                <div class="chart-container"><canvas id="progressChart"></canvas></div>
+            </div>
+        </div>
+
+        <!-- Tips Section -->
+        <div class="card p-4 mb-4">
+            <h3><i class="bi bi-lightbulb"></i> Health Tips</h3>
+            <ul id="tips" class="list-group list-group-flush"></ul>
+        </div>
+
+        <!-- History Section -->
+        <div class="card p-4">
+            <h3><i class="bi bi-clock-history"></i> History (Last 7 Days)</h3>
+            <table class="table table-striped" id="historyTable">
+                <thead><tr><th>Date</th><th>Health Score</th><th>Calories</th><th>Exercise Mins</th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

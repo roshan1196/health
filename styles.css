@@ -1,0 +1,12 @@
+body { background:url(./h2.jpg) ;}
+.container { max-width: 1200px; }
+.card { border-radius: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: transform 0.2s; }
+.card:hover { transform: translateY(-5px); }
+.chart-container { position: relative; height: 300px; }
+.alert { border-radius: 10px; }
+.btn-primary { background: #00b894; border: none; }
+.btn-primary:hover { background: #00a085; }
+.progress-bar { background: #fdcb6e; }
+.table th { background: #d5dde1; }
+
+
